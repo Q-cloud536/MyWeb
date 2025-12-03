@@ -1,0 +1,145 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>梵高博物馆</title>
+<style>
+  /* 仅添加必要样式，不影响原有布局 */
+  .img-container {
+    position: relative;
+    width: 1200px; /* 图片容器宽度，可调整 */
+    height: 880px; /* 图片高度，可调整 */
+    margin: 100px auto 3; /* 居中+顶部间距 */
+    overflow: hidden; /* 隐藏超出部分 */
+    border-radius: 8px; /* 可选：图片圆角 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* 可选：阴影增强质感 */
+  }
+  .img-wrapper {
+    display: flex; /* 图片横向排列 */
+    transition: transform 0.5s ease; /* 平滑切换动画 */
+    height: 100%;
+  }
+  .img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-cover: cover; /* 图片自适应容器，不拉伸 */
+    flex-shrink: 0; /* 禁止图片压缩 */
+  }
+  /* 左右箭头按钮 */
+  .arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s;
+  }
+  .arrow-btn:hover {
+    background: rgba(0,0,0,0.8); /*  hover加深背景 */
+  }
+  .prev-btn { left: 20px; }
+  .next-btn { right: 20px; }
+  /* 图片说明文字 */
+  .img-desc {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  
+</style>
+</head>
+
+<body style="margin: 0; padding: 0;"> <!-- 清除默认边距 -->
+<div class="main-content" style="position: relative;">
+  <!-- 原有背景图保留 -->
+  <img src="../image/作品背景.jpg" width="1920" height="1080" alt="" style="display: block;"/>
+  
+  <div style="position: absolute; top: 0; left: 0;">
+    <a href="../index.html" style="font-size: 30px; color: darkblue;">返回首页</a>
+    <a href="MainTable.html" style="font-size: 30px; color: darkblue;">返回主菜单</a>
+    <a href="masterpiece.html" style="font-size: 30px; color: darkblue;">返回上一级菜单</a>
+	 <!-- 新增：图片切换核心容器 -->
+  <div class="img-container" style="position: absolute; left: 220px;">
+    <!-- 图片列表（替换为你的梵高作品图片） -->
+    <div class="img-wrapper" id="imgWrapper">
+      <img src="../image/Self-Portrait 1887-2.jpg" alt=""  /> <!-- 替换为你的图片路径 -->
+      <img src="../image/Along the Seine, 1887 b.jpg" alt="" />
+      <img src="../image/The Green Vineyard, 1888.jpg" alt="" />
+	  <img src="../image/Gauguin's chair (December 1888 - 1888).jpg" alt="" />
+	  <img src="../image/Field with Flowers near Arles 1888.jpg" alt="" />
+	  <img src="../image/Corn Harvest in Provence 1888.jpg" alt="" />
+	  <img src="../image/Fishing Boats on the Beach at Les Saintes-Maries-de-la-Mer, 1888.jpg" alt="" />
+	  <img src="../image/罗纳河上的星夜, 1888, 巴黎奥赛博物馆收藏.jpg" alt="" />
+    </div>
+
+    <!-- 左右箭头按钮 -->
+    <button class="arrow-btn prev-btn" id="prevBtn">←</button>
+    <button class="arrow-btn next-btn" id="nextBtn">→</button>
+
+    <!-- 图片说明文字 -->
+    <div class="img-desc" id="imgDesc">Self-Portrait, 1887</div>
+  </div>
+</div>
+</div>
+
+
+
+<script>
+  // 1. 配置图片对应的说明文字（顺序必须和图片列表一致）
+  const imgDescriptions = [
+    "Self-Portrait, 1887",
+    "Along the Seine, 1887",
+    "The Green Vineyard, 1888",
+    "Gauguin's chair, 1888",
+	"Field with Flowers near Arles, 1888",
+	"Corn Harvest in Provence, 1888",
+	"Fishing Boats on the Beach at Les Saintes-Maries-de-la-Mer, 1888",
+	"Starry Night Over the Rhône, 1888"
+  ];
+
+  // 2. 获取DOM元素
+  const imgWrapper = document.getElementById('imgWrapper');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const imgDesc = document.getElementById('imgDesc');
+  const totalImgs = imgWrapper.querySelectorAll('img').length; // 图片总数
+
+  // 3. 初始化当前图片索引
+  let currentIndex = 0;
+
+  // 4. 核心切换函数：更新图片和说明文字
+  function updateImage() {
+    // 移动图片列表，实现切换
+    imgWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+    // 更新对应说明文字
+    imgDesc.textContent = imgDescriptions[currentIndex];
+  }
+
+  // 5. 左箭头：上一张图片
+  prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + totalImgs) % totalImgs; // 循环切换
+    updateImage();
+  });
+
+  // 6. 右箭头：下一张图片
+  nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % totalImgs; // 循环切换
+    updateImage();
+  });
+</script>
+</body>
+</html>

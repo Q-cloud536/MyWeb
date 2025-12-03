@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>梵高博物馆</title>
+  <style>
+    /* 全局样式重置（避免默认边距影响） */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      padding-left: 100px; /* 给收缩后的导航栏留空间，避免页面内容被遮挡 */
+      transition: padding-left 0.3s ease; /* 配合导航展开，页面内容平滑位移 */
+    }
+
+    /* 导航栏容器：固定在左侧 */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh; /* 占满整个屏幕高度 */
+      width: 100px; /* 收缩状态宽度（窄条） */
+      background-color: #F9C74F; /* 导航栏背景色 */
+      color: blue;
+      overflow: hidden; /* 隐藏收缩时超出的内容 */
+      transition: width 0.3s ease; /* 展开/收缩动画 */
+      z-index: 999; /* 确保导航栏在最上层，不被遮挡 */
+    }
+
+    /* 展开状态：导航栏宽度变大 */
+    .sidebar.expanded {
+      width: 300px; /* 展开后的宽度 */
+    }
+
+    /* 页面内容：配合导航展开位移 */
+    body.sidebar-expanded {
+      padding-left: 300px; /* 展开后给导航栏留足够空间 */
+    }
+
+    /* 触发按钮（展开/收起的核心） */
+    .toggle-btn {
+      width: 100px; /* 按钮宽度=收缩导航栏宽度 */
+      height: 260px; /* 按钮高度 */
+      background-color: #F8B400; /* 按钮背景色 */
+      border: none;
+      color: blue;
+      font-size: 24px; /* 图标大小 */
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background-color: #F6B93B; /* hover 时变色 */
+    }
+
+    /* 导航菜单列表 */
+    .nav-menu {
+      list-style: none; /* 去掉列表默认圆点 */
+      margin-top: 20px;
+    }
+
+    .nav-item {
+      padding: 0 35px; /* 菜单项左右内边距 */
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 16px 0; /* 菜单项上下内边距 */
+      color: blue; /* 菜单文字颜色 */
+      text-decoration: none; /* 去掉下划线 */
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: blue;
+      background-color: #4a5568; /* hover 时背景色 */
+      border-radius: 4px;
+    }
+
+    /* 菜单图标（Font Awesome 图标，无需额外下载） */
+    .nav-icon {
+      font-size: 20px;
+      margin-right: 20px; /* 图标与文字间距 */
+      width: 24px; /* 图标宽度固定，避免文字位移 */
+	  
+      text-align: center;
+    }
+
+    /* 菜单文字（收缩时隐藏，展开时显示） */
+    .nav-text {
+      opacity: 0; /* 收缩时文字透明 */
+      transition: opacity 0.3s ease;
+	  margin-left: 50px;
+	  font-size: 20px; /* 菜单文字大小（默认16px，改这里！） */
+  /* 可选新增：文字粗细、间距，让文字更美观 */
+      font-weight: 600; /* 文字粗细（400=常规，500=稍粗，600=粗） */
+      letter-spacing: 0.5px; /* 字间距（0.5px=轻微拉开，更易读） */
+    }
+
+    .sidebar.expanded .nav-text {
+      opacity: 1; /* 展开时文字显示 */
+    }
+
+    /* 页面主内容样式（仅作演示，可自定义） */
+    .main-content {
+      position: relative;
+      width: 100%;
+      height: 100vh; /* 占满整个浏览器窗口高度 */
+      overflow: hidden; /* 防止图片超出容器 */
+    }
+
+	/* 图片设为背景层 */
+    .main-content .bg-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 保持图片比例，同时铺满容器 */
+	  z-index: -1;
+    }
+	  
+    .main-content h1 {
+      color: #2d3748;
+      margin-bottom: 20px;
+    }
+
+    .main-content p {
+      color: #4a5568;
+      line-height: 1.6;
+    }
+  </style>
+  <!-- 引入 Font Awesome 图标库（菜单图标用） -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- 侧边导航栏 -->
+  <div class="sidebar" id="sidebar">
+    <!-- 展开/收起按钮 -->
+    <button class="toggle-btn" id="toggleBtn" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; ">
+      <i class="fas fa-bars"></i> <!-- 图标 -->
+      <span style="font-size: 18px; margin-top: 4px; font-family:Cambria, 'Hoefler Text', 'Liberation Serif', Times, 'Times New Roman', 'serif'">(点击参观)</span> <!-- 文字（加margin-top拉开间距） -->
+    </button>
+    <!-- 导航菜单 -->
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="introduction.html" class="nav-link">
+          <i class="fa-solid fa-star" style="font-size: 25px;"></i> <!-- 首页图标 -->
+          <span class="nav-text">梵高其人</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="masterpiece.html" class="nav-link">
+          <i class="fa-solid fa-moon" style="font-size: 28px;"></i> <!-- 个人中心图标 -->
+          <span class="nav-text">陈列室</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="words.html" class="nav-link">
+          <i class="fa-solid fa-cloud" style="font-size: 22px;"></i> <!-- 内容管理图标 -->
+          <span class="nav-text">只言片语</span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+
+  <!-- 页面主内容 -->
+  <div class="main-content"> 
+    <img class="bg-img" src="../image/副菜单.jpg" alt="">
+	   <a href="../index.html" style="font-size: 30px; color: darkorange;">返回首页</a>
+  </div>
+
+  <!-- JavaScript 控制展开/收起 -->
+  <script>
+    // 获取导航栏和触发按钮元素
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const body = document.body;
+
+    // 点击按钮切换导航状态
+    toggleBtn.addEventListener('click', function() {
+      sidebar.classList.toggle('expanded'); // 给导航栏加/减展开类
+      body.classList.toggle('sidebar-expanded'); // 给页面加/减位移类
+
+      // 切换按钮图标（展开时显示“关闭”，收缩时显示“菜单”）
+      const icon = toggleBtn.querySelector('i');
+      if (sidebar.classList.contains('expanded')) {
+        icon.classList.replace('fa-bars', 'fa-times');
+      } else {
+        icon.classList.replace('fa-times', 'fa-bars');
+      }
+    });
+
+    // 可选：点击收缩后的导航栏窄条也能展开（增强交互）
+    sidebar.addEventListener('click', function(e) {
+      // 只有导航栏处于收缩状态，且点击的是导航栏本身（不是按钮）时触发
+      if (!sidebar.classList.contains('expanded') && e.target === sidebar) {
+        toggleBtn.click(); // 模拟按钮点击，触发展开
+      }
+    });
+  </script>
+</body>
+</html>

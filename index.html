@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梵高博物馆</title>
+<style>
+    /* 背景容器：占满屏幕/指定区域，加载背景图 */
+    .bg-container {
+      width: 100%; /* 容器宽度（可改，比如 800px） */
+      height: 600px; /* 容器高度（可改，比如 400px） */
+      background-image: url("image/首页.jpg"); /* 替换成你的背景图地址 */
+      background-size: cover; /* 背景图铺满容器 */
+      background-position: center; /* 背景图居中显示 */
+      position: relative; /* 关键：让按钮相对于容器定位 */
+    }
+
+    /* 悬浮按钮样式 */
+    .float-btn {
+      font-size: 26px;
+	  font-weight: 700;
+	  padding: 18px 36px;
+      background: white;
+      color: black;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      cursor: pointer;
+      position: absolute; /* 关键：脱离默认流，可自由定位 */
+      /* 以下 2 行控制按钮位置，按需修改！ */
+      top: 130%; /* 距离容器顶部 30%（改成 50% 就是垂直居中） */
+      left: 50%; /* 距离容器左侧 50%（水平居中） */
+      transform: translate(-50%, -50%); /* 精准居中（抵消按钮自身宽高） */
+    }
+
+    /* 按钮 hover 效果（可选） */
+    .float-btn:hover {
+      background: #f8f8f8;
+      border-color: #ddd;
+	}
+	
+	.float-btn:active {
+  /* inset 表示内阴影，相当于内边框 */
+      box-shadow: inset 0 0 0 3px black; 
+  /* 2px 是内边框宽度，black 是颜色，可自定义 */
+    }
+	
+	.jump-link {
+      text-decoration: none;
+      position: absolute;
+      top: 130%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+
+<body>
+<div class="bg-container"><img src="image/首页.jpg" width="1920" height="1080" alt=""/>
+  <!-- 悬浮按钮（在容器内） -->
+  <a href="web/MainTable.html" class="jump-link">
+      <button class="float-btn">ENTER</button>
+	  <h2 style="color: white" margin: 0;>（点击进入博物馆）</h2>
+  </a>
+	
+</div>
+</body>
+</html>
